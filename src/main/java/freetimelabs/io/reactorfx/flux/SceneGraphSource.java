@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.event.Event;
@@ -24,51 +23,26 @@ import javafx.scene.Scene;
 import javafx.scene.control.MenuItem;
 import javafx.stage.Window;
 import reactor.core.publisher.Flux;
-
 import static freetimelabs.io.reactorfx.flux.DisposeUtilities.onFx;
 
 /**
  * Contains all flux sources for elements of the scenegraph
  */
-class SceneGraphSource
-{
-    static <T extends Event> Flux<T> menuItemEvent(MenuItem source, EventType<T> eventType)
-    {
-        return Flux.create(emitter ->
-        {
-            final EventHandler<T> handler = emitter::next;
-            source.addEventHandler(eventType, handler);
-            emitter.onDispose(onFx(() -> source.removeEventHandler(eventType, handler)));
-        });
+class SceneGraphSource {
+
+    static <T extends Event> Flux<T> menuItemEvent(MenuItem source, EventType<T> eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T extends Event> Flux<T> nodeEvent(Node source, EventType<T> eventType)
-    {
-        return Flux.create(emitter ->
-        {
-            final EventHandler<T> handler = emitter::next;
-            source.addEventHandler(eventType, handler);
-            emitter.onDispose(onFx(() -> source.removeEventHandler(eventType, handler)));
-        });
+    static <T extends Event> Flux<T> nodeEvent(Node source, EventType<T> eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T extends Event> Flux<T> sceneEvent(Scene source, EventType<T> eventType)
-    {
-        return Flux.create(emitter ->
-        {
-            final EventHandler<T> handler = emitter::next;
-            source.addEventHandler(eventType, handler);
-            emitter.onDispose(onFx(() -> source.removeEventHandler(eventType, handler)));
-        });
+    static <T extends Event> Flux<T> sceneEvent(Scene source, EventType<T> eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T extends Event> Flux<T> windowEvent(Window source, EventType<T> eventType)
-    {
-        return Flux.create(emitter ->
-        {
-            final EventHandler<T> handler = emitter::next;
-            source.addEventHandler(eventType, handler);
-            emitter.onDispose(onFx(() -> source.removeEventFilter(eventType, handler)));
-        });
+    static <T extends Event> Flux<T> windowEvent(Window source, EventType<T> eventType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

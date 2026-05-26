@@ -13,24 +13,21 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.schedulers;
 
 import javafx.application.Platform;
 import reactor.core.scheduler.Scheduler;
 import reactor.core.scheduler.Schedulers;
-
 import java.util.concurrent.Executor;
 
 /**
  * This class aggregates all of the different flavors of JavaFX {@link Scheduler} available as part of this repository.
  */
-public final class FxSchedulers
-{
+public final class FxSchedulers {
+
     private static final Scheduler FX_THREAD = Schedulers.fromExecutor(Platform::runLater);
 
-    private FxSchedulers()
-    {
+    private FxSchedulers() {
         // No instance
     }
 
@@ -41,9 +38,7 @@ public final class FxSchedulers
      *
      * @return A {@link Scheduler} that provides access to the JavaFX Application Thread.
      */
-    public static Scheduler fxThread()
-    {
-        return FX_THREAD;
+    public static Scheduler fxThread() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

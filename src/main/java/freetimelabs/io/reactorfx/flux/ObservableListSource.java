@@ -13,88 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import reactor.core.publisher.Flux;
-
 import static freetimelabs.io.reactorfx.flux.DisposeUtilities.onFx;
 
 /**
  * Contains all flux sources for {@link ObservableList}
  */
-class ObservableListSource
-{
+class ObservableListSource {
 
-    static <T> Flux<ObservableList<T>> observableList(ObservableList<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final ListChangeListener<T> listener = c -> emitter.next(source);
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-            emitter.next(source);
-        });
+    static <T> Flux<ObservableList<T>> observableList(ObservableList<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<T> removals(ObservableList<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final ListChangeListener<T> listener = c ->
-            {
-                while (c.next())
-                {
-                    if (c.wasRemoved())
-                    {
-                        c.getRemoved()
-                         .forEach(emitter::next);
-                    }
-                }
-
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<T> removals(ObservableList<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<T> additions(ObservableList<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final ListChangeListener<T> listener = c ->
-            {
-                while (c.next())
-                {
-                    if (c.wasAdded())
-                    {
-                        c.getAddedSubList()
-                         .forEach(emitter::next);
-                    }
-                }
-
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<T> additions(ObservableList<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<ListChangeListener.Change<? extends T>> changes(ObservableList<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final ListChangeListener<T> listener = new ListChangeListener<T>() {
-                @Override
-                public void onChanged(Change<? extends T> c) {
-                    if (c.next()) {
-                        emitter.next(c);
-                    }
-                }
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<ListChangeListener.Change<? extends T>> changes(ObservableList<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

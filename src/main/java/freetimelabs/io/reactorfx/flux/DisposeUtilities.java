@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.application.Platform;
@@ -22,14 +21,9 @@ import reactor.core.Disposable;
 /**
  * Utilities for disposing fluxes safely
  */
-class DisposeUtilities
-{
-    static Disposable onFx(Runnable task)
-    {
-        if (Platform.isFxApplicationThread())
-        {
-            return task::run;
-        }
-        return () -> Platform.runLater(task);
+class DisposeUtilities {
+
+    static Disposable onFx(Runnable task) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -13,74 +13,33 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.collections.MapChangeListener;
 import javafx.collections.ObservableMap;
 import reactor.core.publisher.Flux;
-
 import java.util.AbstractMap;
 import java.util.Map;
-
 import static freetimelabs.io.reactorfx.flux.DisposeUtilities.onFx;
 
 /**
  * Source for all fluxes from {@link ObservableMap}
  */
-class ObservableMapSource
-{
-    static <T, V> Flux<ObservableMap<T, V>> observableMap(ObservableMap<T, V> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final MapChangeListener<T, V> listener = c -> emitter.next(source);
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-            emitter.next(source);
-        });
+class ObservableMapSource {
+
+    static <T, V> Flux<ObservableMap<T, V>> observableMap(ObservableMap<T, V> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T, V> Flux<Map.Entry<T, V>> additions(ObservableMap<T, V> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final MapChangeListener<T, V> listener = change ->
-            {
-                if (change.wasAdded())
-                {
-                    emitter.next(new AbstractMap.SimpleEntry<>(change.getKey(), change.getValueAdded()));
-                }
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T, V> Flux<Map.Entry<T, V>> additions(ObservableMap<T, V> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T, V> Flux<Map.Entry<T, V>> removals(ObservableMap<T, V> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final MapChangeListener<T, V> listener = change ->
-            {
-                if (change.wasRemoved())
-                {
-                    emitter.next(new AbstractMap.SimpleEntry<>(change.getKey(), change.getValueRemoved()));
-                }
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T, V> Flux<Map.Entry<T, V>> removals(ObservableMap<T, V> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T, V> Flux<MapChangeListener.Change<? extends T, ? extends V>> changes(ObservableMap<T, V> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final MapChangeListener<T, V> listener = emitter::next;
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T, V> Flux<MapChangeListener.Change<? extends T, ? extends V>> changes(ObservableMap<T, V> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

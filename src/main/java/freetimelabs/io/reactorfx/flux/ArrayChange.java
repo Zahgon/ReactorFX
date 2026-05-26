@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.collections.ObservableArray;
@@ -23,11 +22,14 @@ import javafx.collections.ObservableArray;
  *
  * @param <T> The type of object held by this ObservableArray
  */
-public class ArrayChange<T extends ObservableArray<T>>
-{
+public class ArrayChange<T extends ObservableArray<T>> {
+
     private final T observableArray;
+
     private final boolean sizeChanged;
+
     private final int from;
+
     private final int to;
 
     ArrayChange(T observableArray, boolean sizeChanged, int from, int to) {
@@ -41,33 +43,33 @@ public class ArrayChange<T extends ObservableArray<T>>
      * @return underlying {@link ObservableArray}.
      */
     public T getObservableArray() {
-        return observableArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Indicates if the size of array has changed.
-     * 
+     *
      * @return True if the size of the Array was changed, false otherwise.
      */
     public boolean isSizeChanged() {
-        return sizeChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A beginning (inclusive) of an interval related to the change.
-     * 
+     *
      * @return The start index (inclusive) of this change.
      */
     public int getFrom() {
-        return from;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * An end (exclusive) of an interval related to the change.
-     * 
+     *
      * @return The end index (inclusive) of this change.
      */
     public int getTo() {
-        return to;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

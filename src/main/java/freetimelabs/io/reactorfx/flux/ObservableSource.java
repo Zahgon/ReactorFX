@@ -13,51 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import reactor.core.publisher.Flux;
-
 import java.util.Objects;
-
 import static freetimelabs.io.reactorfx.flux.DisposeUtilities.onFx;
 
 /**
  * Contains all flux sources for {@link ObservableValue}
  */
-class ObservableSource
-{
-    static <T> Flux<T> from(ObservableValue<T> observableValue)
-    {
-        return Flux.create(emitter ->
-        {
-            T initialValue = observableValue.getValue();
-            if (Objects.nonNull(initialValue))
-            {
-                emitter.next(initialValue);
-            }
-            final ChangeListener<T> handler = (obs, oldVal, newVal) ->
-            {
-                if (Objects.nonNull(newVal))
-                {
-                    emitter.next(newVal);
-                }
-            };
-            observableValue.addListener(handler);
-            emitter.onDispose(onFx(() -> observableValue.removeListener(handler)));
-        });
+class ObservableSource {
+
+    static <T> Flux<T> from(ObservableValue<T> observableValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<Change<T>> fromChangesOf(ObservableValue<T> observableValue)
-    {
-        return Flux.create(emitter ->
-        {
-            final ChangeListener<T> listener = (obs, oldVal, newVal) ->
-                    emitter.next(new Change<>(oldVal, newVal));
-            observableValue.addListener(listener);
-            emitter.onDispose(onFx(() -> observableValue.removeListener(listener)));
-        });
+    static <T> Flux<Change<T>> fromChangesOf(ObservableValue<T> observableValue) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

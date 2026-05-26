@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 /**
@@ -21,9 +20,10 @@ package freetimelabs.io.reactorfx.flux;
  *
  * @param <T> The type contained by this change.
  */
-public final class Change<T>
-{
+public final class Change<T> {
+
     private final T oldVal;
+
     private final T newVal;
 
     /**
@@ -32,8 +32,7 @@ public final class Change<T>
      * @param oldVal The previous value.
      * @param newVal The new value.
      */
-    public Change(T oldVal, T newVal)
-    {
+    public Change(T oldVal, T newVal) {
         this.oldVal = oldVal;
         this.newVal = newVal;
     }
@@ -43,9 +42,8 @@ public final class Change<T>
      *
      * @return The old value of this change.
      */
-    public T getOldVal()
-    {
-        return oldVal;
+    public T getOldVal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,8 +51,7 @@ public final class Change<T>
      *
      * @return The new value of this change.
      */
-    public T getNewVal()
-    {
-        return newVal;
+    public T getNewVal() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

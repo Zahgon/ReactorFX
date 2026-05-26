@@ -13,71 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.collections.ObservableSet;
 import javafx.collections.SetChangeListener;
 import reactor.core.publisher.Flux;
-
 import static freetimelabs.io.reactorfx.flux.DisposeUtilities.onFx;
 
 /**
  * Contains all Flux sources for {@link ObservableSet}
  */
-class ObservableSetSource
-{
-    static <T> Flux<ObservableSet<T>> observableSet(ObservableSet<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final SetChangeListener<T> listener = c -> emitter.next(source);
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-            emitter.next(source);
-        });
+class ObservableSetSource {
+
+    static <T> Flux<ObservableSet<T>> observableSet(ObservableSet<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<T> additions(ObservableSet<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final SetChangeListener<T> listener = c ->
-            {
-                if (c.wasAdded())
-                {
-                    emitter.next(c.getElementAdded());
-                }
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<T> additions(ObservableSet<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<T> removals(ObservableSet<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final SetChangeListener<T> listener = c ->
-            {
-                if (c.wasRemoved())
-                {
-                    emitter.next(c.getElementRemoved());
-                }
-            };
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<T> removals(ObservableSet<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static <T> Flux<SetChangeListener.Change<? extends T>> changes(ObservableSet<T> source)
-    {
-        return Flux.create(emitter ->
-        {
-            final SetChangeListener<T> listener = emitter::next;
-            source.addListener(listener);
-            emitter.onDispose(onFx(() -> source.removeListener(listener)));
-        });
+    static <T> Flux<SetChangeListener.Change<? extends T>> changes(ObservableSet<T> source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

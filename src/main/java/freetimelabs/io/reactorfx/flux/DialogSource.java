@@ -13,25 +13,19 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package freetimelabs.io.reactorfx.flux;
 
 import javafx.scene.control.Dialog;
 import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Scheduler;
-
 import java.util.Optional;
 
 /**
  * Contains all flux sources for {@link Dialog}
  */
-class DialogSource
-{
-    static <T> Mono<T> fromDialog(final Dialog<T> source, Scheduler scheduler)
-    {
-        return Mono.fromCallable(source::showAndWait)
-                   .subscribeOn(scheduler)
-                   .filter(Optional::isPresent)
-                   .map(Optional::get);
+class DialogSource {
+
+    static <T> Mono<T> fromDialog(final Dialog<T> source, Scheduler scheduler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
